@@ -1,0 +1,472 @@
+:root {
+  --bg: #f5f6ee;
+  --card: #ffffff;
+  --green-dark: #143d02;
+  --green: #497b1d;
+  --green-2: #5d8e33;
+  --soft: #dde7cc;
+  --line: #a9bf8b;
+  --text: #1d2b17;
+  --muted: #65745f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #d9d9d9;
+}
+
+body {
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* APP SHELL / PHONE FRAME */
+
+.app-shell,
+.phone {
+  width: min(100%, 420px);
+  max-width: 420px;
+  min-height: 100vh;
+  height: auto;
+  background: #F5F6EE;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  margin: 0 auto;
+}
+
+/* CONTENT */
+
+.content {
+  padding: 12px 14px 130px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.content::-webkit-scrollbar {
+  width: 0;
+}
+
+/* TOP BAR */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  font-size: 18px;
+  line-height: 1;
+  color: #24480D;
+  font-weight: 700;
+}
+
+.brand span {
+  display: block;
+  margin-top: 2px;
+  font-size: 8px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+.profile-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  height: 24px;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2E5610;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.page-title {
+  font-size: 18px;
+  color: #23450D;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* PROFILE IMAGE */
+
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.profile-container {
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+
+.profile-image {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #D9DEC9;
+}
+
+.add-btn {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #4B7A1F;
+  color: white;
+  border: 3px solid #F5F6EE;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* DIVIDER */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #D3DAC6;
+  margin-bottom: 14px;
+}
+
+/* SECTION */
+
+.section {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #23450D;
+  margin-bottom: 12px;
+}
+
+.input-group {
+  margin-bottom: 12px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 11px;
+  color: #6A745D;
+  margin-bottom: 6px;
+}
+
+.input-field {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #A6BA8A;
+  border-radius: 4px;
+  background: white;
+  padding: 0 14px;
+  font-size: 11px;
+  color: #536048;
+  outline: none;
+}
+
+/* DATE INPUT */
+
+.date-wrapper {
+  position: relative;
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* GENDER */
+
+.gender-row {
+  display: flex;
+  gap: 12px;
+}
+
+.gender-card {
+  flex: 1;
+  height: 40px;
+  border: 1px solid #A6BA8A;
+  border-radius: 4px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.gender-card.active {
+  border-color: #4B7A1F;
+}
+
+.radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #81946C;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radio-fill {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4B7A1F;
+  display: none;
+}
+
+.gender-card.active .radio-fill {
+  display: block;
+}
+
+.gender-card span {
+  font-size: 11px;
+  color: #596550;
+}
+
+/* BUTTONS */
+
+.bottom-buttons {
+  position: absolute;
+  bottom: 62px;
+  left: 0;
+  width: 100%;
+  padding: 14px;
+  background: #F5F6EE;
+  border-top: 1px solid #D5DDC7;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-outline {
+  background: white;
+  border: 1px solid #9EB281;
+  color: #4B7A1F;
+}
+
+.btn-primary {
+  background: #4F8420;
+  color: white;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* NAVIGATION */
+
+.nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 62px;
+  background: #264B0D;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.nav img {
+  object-fit: contain;
+}
+
+.home-icon {
+  width: 25px;
+}
+
+.task-icon {
+  width: 30px;
+}
+
+.game-icon {
+  width: 70px;
+  margin-top: -24px;
+}
+
+.files-icon {
+  width: 25px;
+}
+
+.profile-icon {
+  width: 27px;
+}
+
+@media (max-width: 380px) {
+  body {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .app-shell,
+  .phone {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .content {
+    padding: 10px 12px 150px;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .brand-text h1 {
+    font-size: 16px;
+  }
+
+  .page-title {
+    font-size: 16px;
+  }
+
+  .profile-container {
+    width: 78px;
+    height: 78px;
+  }
+
+  .profile-image {
+    width: 78px;
+    height: 78px;
+  }
+
+  .add-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+  }
+
+  .input-field {
+    height: 36px;
+  }
+
+  .gender-row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .gender-card {
+    padding: 0 10px;
+  }
+
+  .bottom-buttons {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .btn {
+    height: 34px;
+    font-size: 10px;
+  }
+
+  .nav {
+    height: 58px;
+    padding: 0 10px;
+  }
+
+  .home-icon,
+  .files-icon {
+    width: 22px;
+  }
+
+  .task-icon {
+    width: 26px;
+  }
+
+  .game-icon {
+    width: 60px;
+    margin-top: -20px;
+  }
+
+  .profile-icon {
+    width: 24px;
+  }
+}
+
