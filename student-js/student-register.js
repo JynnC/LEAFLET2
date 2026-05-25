@@ -125,3 +125,15 @@ function showFlash(message, type = "success") {
     box.innerHTML = "";
   }, 3000);
 }
+
+
+    await setDoc(doc(db, "students", user.uid), {
+      uid: user.uid,
+      fullName: fullName,
+      email: email,
+      role: "student",
+      status: "active",
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp()
+    }, { merge: true });
+    
