@@ -1,143 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>LeafLET Profile UI</title>
-<link rel="stylesheet" href="../student-css/user-profile.css" />
-<link rel="stylesheet" href="../student-components/mobile-nav.css">
+  <meta charset="UTF-8" />
 
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>LeafLET — My Profile</title>
+
+  <link
+    rel="stylesheet"
+    href="../student-css/user-profile.css"
+  />
+
+  <link
+    rel="stylesheet"
+    href="../student-components/mobile-nav.css"
+  />
 
 </head>
 
 <body>
 
-<div class="phone">
+  <div class="phone">
 
-  <div class="content">
+    <div class="content">
 
-    <!-- TOP HEADER -->
+      <!-- TOP BAR -->
 
-    <div class="top-bar">
+      <div class="top-bar">
 
-      <div class="brand">
-        <img src="../assets/images/LOGO.png" alt="LeafLET Logo">
-        <div>
-          <h1>LeafLET</h1>
-          <span>LET REVIEWER</span>
+        <div class="brand">
+
+          <img
+            src="../assets/images/LOGO.png"
+            alt="LeafLET Logo"
+          >
+
+          <div>
+            <h1>LeafLET</h1>
+            <span>LET REVIEWER</span>
+          </div>
+
         </div>
-      </div>
 
-      <button class="profile-btn" id="profileBtn" type="button">
-        <span id="profileInitial">?</span>
-      </button>
-
-    </div>
-
-    <!-- PAGE HEADER -->
-
-    <div class="page-header">
-
-      <div class="back-btn" onclick="goBack()">
-        ‹
-      </div>
-
-      <div class="page-title">
-        My Profile
-      </div>
-
-    </div>
-
-    <!-- PROFILE PHOTO -->
-
-    <div class="profile-wrapper">
-
-      <div class="profile-container">
-
-        <img
-          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=500&auto=format&fit=crop"
-          class="profile-image"
-          id="profilePreview"
+        <button
+          class="profile-btn"
+          id="profileBtn"
         >
+          <span id="profileInitial">?</span>
+        </button>
 
-        <div class="add-btn" onclick="uploadPhoto()">
-          +
+      </div>
+
+      <!-- PAGE HEADER -->
+
+      <div class="page-header">
+
+        <div
+          class="back-btn"
+          onclick="goBack()"
+        >
+          ‹
+        </div>
+
+        <div class="page-title">
+          My Profile
         </div>
 
       </div>
 
-    </div>
+      <!-- PROFILE -->
 
-    <div class="divider"></div>
+      <div class="profile-wrapper">
 
-    <!-- BASIC DETAILS -->
+        <div class="profile-container">
 
-    <div class="section">
+          <img
+            src=""
+            class="profile-image"
+            id="profilePreview"
+          >
 
-      <div class="section-title">
-        Basic Detail
-      </div>
-
-      <div class="input-group">
-
-        <label>Full name</label>
-
-        <input
-          id="fullNameInput"
-          type="text"
-          class="input-field"
-          placeholder="Enter full name"
-          value=""
-        >
-
-      </div>
-
-      <!-- DATE OF BIRTH -->
-
-      <div class="input-group">
-
-        <label>Date of birth</label>
-
-        <div class="date-wrapper">
+          <div
+            class="add-btn"
+            onclick="uploadPhoto()"
+          >
+            +
+          </div>
 
           <input
-            id="dobInput"
-            type="text"
-            class="input-field"
-            placeholder="MM/DD/YYYY"
-            value=""
+            type="file"
+            id="photoInput"
+            accept="image/*"
+            hidden
           >
 
         </div>
 
       </div>
 
-      <!-- GENDER -->
+      <div class="divider"></div>
 
-      <div class="input-group">
+      <!-- BASIC DETAILS -->
 
-        <label>Gender</label>
+      <div class="section">
 
-        <div class="gender-row">
+        <div class="section-title">
+          Basic Detail
+        </div>
 
-          <div class="gender-card" data-gender="male" onclick="selectGender(this)">
+        <div class="input-group">
 
-            <div class="radio">
-              <div class="radio-fill"></div>
+          <label>Full Name</label>
+
+          <input
+            id="fullNameInput"
+            type="text"
+            class="input-field"
+            placeholder="Enter full name"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Date of Birth</label>
+
+          <input
+            id="dobInput"
+            type="text"
+            class="input-field"
+            placeholder="MM/DD/YYYY"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Gender</label>
+
+          <div class="gender-row">
+
+            <div
+              class="gender-card"
+              data-gender="male"
+              onclick="selectGender(this)"
+            >
+
+              <div class="radio">
+                <div class="radio-fill"></div>
+              </div>
+
+              <span>Male</span>
+
             </div>
 
-            <span>Male</span>
+            <div
+              class="gender-card"
+              data-gender="female"
+              onclick="selectGender(this)"
+            >
 
-          </div>
+              <div class="radio">
+                <div class="radio-fill"></div>
+              </div>
 
-          <div class="gender-card" data-gender="female" onclick="selectGender(this)">
+              <span>Female</span>
 
-            <div class="radio">
-              <div class="radio-fill"></div>
             </div>
-
-            <span>Female</span>
 
           </div>
 
@@ -145,79 +180,81 @@
 
       </div>
 
-    </div>
+      <!-- CONTACT -->
 
-    <!-- CONTACT DETAILS -->
+      <div class="section">
 
-    <div class="section">
+        <div class="section-title">
+          Contact Detail
+        </div>
 
-      <div class="section-title">
-        Contact Detail
-      </div>
+        <div class="input-group">
 
-      <div class="input-group">
+          <label>Mobile Number</label>
 
-        <label>Mobile Number</label>
+          <input
+            id="mobileInput"
+            type="text"
+            class="input-field"
+            placeholder="Enter mobile number"
+          >
 
-        <input
-          id="mobileInput"
-          type="text"
-          class="input-field"
-          placeholder="Enter mobile number"
-          value=""
-        >
+        </div>
 
-      </div>
+        <div class="input-group">
 
-      <div class="input-group">
+          <label>Email</label>
 
-        <label>Email</label>
+          <input
+            id="emailInput"
+            type="email"
+            class="input-field"
+            readonly
+          >
 
-        <input
-          id="emailInput"
-          type="email"
-          class="input-field"
-          placeholder="Enter your email"
-          value=""
-        >
+        </div>
 
       </div>
 
     </div>
 
+    <!-- BUTTONS -->
+
+    <div class="bottom-buttons">
+
+      <button
+        class="btn btn-outline"
+        onclick="loadProfile()"
+      >
+        Discard
+      </button>
+
+      <button
+        class="btn btn-primary"
+        id="saveBtn"
+        onclick="saveProfile()"
+      >
+        Save Changes
+      </button>
+
+    </div>
+
+    <!-- MOBILE NAV -->
+
+    <div id="mobile-nav-container"></div>
+
   </div>
 
-  <!-- BUTTONS -->
+  <script
+    type="module"
+    src="../student-components/mobile-nav.js"
+  ></script>
 
-  <div class="bottom-buttons">
-
-    <button class="btn btn-outline" onclick="loadProfile()">
-      Discard changes
-    </button>
-
-    <button class="btn btn-primary" onclick="saveProfile()">
-      Save changes
-    </button>
-
-  </div>
-
-  <!-- MOBILE NAV -->
-
-  <div id="mobile-nav-container"></div>
-
-</div>
-
-
-
-<script type="module" src="../student-components/mobile-nav.js"></script>
-  <script type="module" src="../student-js/home.js"></script>
-  <script type="module" src="../student-js/student-profile.js"></script>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("../service-worker.js");
-    }
-</script>
+  <script
+    type="module"
+    src="../student-js/student-profile.js"
+  ></script>
 
 </body>
+
 </html>

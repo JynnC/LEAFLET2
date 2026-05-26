@@ -12,9 +12,12 @@ import {
   getDoc,
   getDocs,
   setDoc,
+  updateDoc,
   query,
   where,
-  serverTimestamp
+  orderBy,
+  serverTimestamp,
+  increment
 } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
 
 import { builtInModules } from "./built-in-modules.js";
@@ -22,13 +25,14 @@ import { builtInModules } from "./built-in-modules.js";
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// DOM refs
+// ─── DOM REFS ────────────────────────────────────────────────────────────────
 const backBtn = document.getElementById("backBtn");
 const tabs = document.querySelectorAll(".tab");
 const categoryTitle = document.getElementById("categoryTitle");
 const categorySubtitle = document.getElementById("categorySubtitle");
 const builtinModulesEl = document.getElementById("builtinModules");
 const classModuleEl = document.getElementById("classModule");
+const pointsBadge = document.getElementById("pointsBadge");
 
 const readerModal = document.getElementById("readerModal");
 const closeReaderBtn = document.getElementById("closeReaderBtn");
@@ -44,14 +48,34 @@ const cancelJoinBtn = document.getElementById("cancelJoinBtn");
 const confirmJoinBtn = document.getElementById("confirmJoinBtn");
 const joinMessage = document.getElementById("joinMessage");
 
-// State
+// Unlock modal
+const unlockModal = document.getElementById("unlockModal");
+const unlockModuleTitle = document.getElementById("unlockModuleTitle");
+const unlockCostText = document.getElementById("unlockCostText");
+const unlockCurrentPoints = document.getElementById("unlockCurrentPoints");
+const cancelUnlockBtn = document.getElementById("cancelUnlockBtn");
+const confirmUnlockBtn = document.getElementById("confirmUnlockBtn");
+const unlockMessage = document.getElementById("unlockMessage");
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
 let currentUser = null;
 let currentCategory = "General Education";
 let enrolledClass = null;
 let completedIds = new Set();
+let unlockedByPoints = new Set(); // modules unlocked using points
 let openModuleKey = null;
 
-// Navigation
+let gameProfile = {
+  points: 0,
+  level: "Beginner",
+  latestBadge: "New Challenger",
+  achievements: []
+};
+
+// Points cost to unlock a module that is "naturally" locked
+const UNLOCK_COST = 50;
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
 backBtn?.addEventListener("click", () => {
   window.location.href = "./home.html";
 });
@@ -70,7 +94,7 @@ tabs.forEach(tab => {
   });
 });
 
-// Mark as Done
+// ─── MARK AS DONE ────────────────────────────────────────────────────────────
 markDoneBtn?.addEventListener("click", async () => {
   if (!openModuleKey || !currentUser) return;
 
@@ -81,21 +105,19 @@ markDoneBtn?.addEventListener("click", async () => {
   markDoneBtn.disabled = true;
 
   renderPage();
+  showToast("Module marked as done! ✓");
 });
 
-// Join Class
+// ─── JOIN CLASS ───────────────────────────────────────────────────────────────
 joinClassBtn?.addEventListener("click", () => {
   joinClassModal?.classList.remove("hidden");
-
   if (classCodeInput) classCodeInput.value = "";
   if (joinMessage) joinMessage.textContent = "";
-
   classCodeInput?.focus();
 });
 
 cancelJoinBtn?.addEventListener("click", () => {
   joinClassModal?.classList.add("hidden");
-
   if (classCodeInput) classCodeInput.value = "";
   if (joinMessage) joinMessage.textContent = "";
 });
@@ -103,16 +125,13 @@ cancelJoinBtn?.addEventListener("click", () => {
 confirmJoinBtn?.addEventListener("click", joinClassByCode);
 
 classCodeInput?.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    joinClassByCode();
-  }
+  if (event.key === "Enter") joinClassByCode();
 });
 
 async function joinClassByCode() {
   if (!currentUser) return;
 
   const code = classCodeInput?.value.trim().toUpperCase();
-
   if (!code) {
     if (joinMessage) joinMessage.textContent = "Please enter a class code.";
     return;
@@ -126,7 +145,6 @@ async function joinClassByCode() {
       collection(db, "classes"),
       where("classCode", "==", code)
     );
-
     const classSnap = await getDocs(classQuery);
 
     if (classSnap.empty) {
@@ -148,11 +166,13 @@ async function joinClassByCode() {
     }, { merge: true });
 
     await loadEnrolledClass();
-
     if (joinMessage) joinMessage.textContent = "Class joined successfully!";
-    joinClassModal?.classList.add("hidden");
 
-    renderPage();
+    setTimeout(() => {
+      joinClassModal?.classList.add("hidden");
+      renderPage();
+      showToast("Joined class successfully! 🎉");
+    }, 1000);
 
   } catch (err) {
     console.error("Could not join class:", err);
@@ -162,7 +182,77 @@ async function joinClassByCode() {
   }
 }
 
-// Auth entry
+// ─── UNLOCK WITH POINTS ───────────────────────────────────────────────────────
+let pendingUnlockKey = null;
+let pendingUnlockTitle = null;
+
+cancelUnlockBtn?.addEventListener("click", () => {
+  unlockModal?.classList.add("hidden");
+  pendingUnlockKey = null;
+  pendingUnlockTitle = null;
+});
+
+confirmUnlockBtn?.addEventListener("click", async () => {
+  if (!pendingUnlockKey || !currentUser) return;
+
+  if (gameProfile.points < UNLOCK_COST) {
+    if (unlockMessage) unlockMessage.textContent = `Not enough points. You need ${UNLOCK_COST} pts.`;
+    return;
+  }
+
+  try {
+    confirmUnlockBtn.disabled = true;
+    if (unlockMessage) unlockMessage.textContent = "Unlocking...";
+
+    // Deduct points from gameProfile
+    const profileRef = doc(db, "gameProfiles", currentUser.uid);
+    await updateDoc(profileRef, {
+      points: increment(-UNLOCK_COST),
+      updatedAt: serverTimestamp()
+    });
+
+    gameProfile.points = Math.max(0, gameProfile.points - UNLOCK_COST);
+
+    // Save unlocked module key to progress
+    unlockedByPoints.add(pendingUnlockKey);
+    await saveProgress();
+
+    updatePointsBadge();
+
+    unlockModal?.classList.add("hidden");
+    pendingUnlockKey = null;
+    pendingUnlockTitle = null;
+
+    renderPage();
+    showToast(`Module unlocked! ${UNLOCK_COST} pts spent. 🔓`);
+
+  } catch (err) {
+    console.error("Failed to unlock module:", err);
+    if (unlockMessage) unlockMessage.textContent = "Something went wrong. Try again.";
+  } finally {
+    confirmUnlockBtn.disabled = false;
+  }
+});
+
+function promptUnlock(key, title) {
+  pendingUnlockKey = key;
+  pendingUnlockTitle = title;
+
+  if (unlockModuleTitle) unlockModuleTitle.textContent = title;
+  if (unlockCostText) unlockCostText.textContent = `${UNLOCK_COST} pts`;
+  if (unlockCurrentPoints) unlockCurrentPoints.textContent = `${gameProfile.points} pts`;
+  if (unlockMessage) unlockMessage.textContent = "";
+
+  const canAfford = gameProfile.points >= UNLOCK_COST;
+  if (confirmUnlockBtn) {
+    confirmUnlockBtn.disabled = !canAfford;
+    confirmUnlockBtn.textContent = canAfford ? `Spend ${UNLOCK_COST} pts to Unlock` : "Not Enough Points";
+  }
+
+  unlockModal?.classList.remove("hidden");
+}
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
 onAuthStateChanged(auth, async user => {
   if (!user) {
     localStorage.setItem("leaflet_redirect_after_login", window.location.href);
@@ -174,13 +264,40 @@ onAuthStateChanged(auth, async user => {
 
   await Promise.all([
     loadProgress(),
-    loadEnrolledClass()
+    loadEnrolledClass(),
+    loadGameProfile()
   ]);
 
+  updatePointsBadge();
   renderPage();
 });
 
-// Firestore: Progress
+// ─── FIRESTORE: GAME PROFILE ──────────────────────────────────────────────────
+async function loadGameProfile() {
+  try {
+    const ref = doc(db, "gameProfiles", currentUser.uid);
+    const snap = await getDoc(ref);
+
+    if (snap.exists()) {
+      gameProfile = {
+        points: Number(snap.data().points || 0),
+        level: snap.data().level || "Beginner",
+        latestBadge: snap.data().latestBadge || "New Challenger",
+        achievements: Array.isArray(snap.data().achievements) ? snap.data().achievements : []
+      };
+    }
+  } catch (err) {
+    console.warn("Could not load game profile:", err);
+  }
+}
+
+function updatePointsBadge() {
+  if (pointsBadge) {
+    pointsBadge.textContent = `${gameProfile.points} ⚡`;
+  }
+}
+
+// ─── FIRESTORE: PROGRESS ──────────────────────────────────────────────────────
 async function loadProgress() {
   try {
     const ref = doc(db, "students", currentUser.uid, "progress", "modules");
@@ -189,6 +306,7 @@ async function loadProgress() {
     if (snap.exists()) {
       const data = snap.data();
       completedIds = new Set(data.completed || []);
+      unlockedByPoints = new Set(data.unlockedByPoints || []);
     }
   } catch (err) {
     console.warn("Could not load progress:", err);
@@ -198,19 +316,21 @@ async function loadProgress() {
 async function saveProgress() {
   try {
     const ref = doc(db, "students", currentUser.uid, "progress", "modules");
-    await setDoc(ref, { completed: [...completedIds] }, { merge: true });
+    await setDoc(ref, {
+      completed: [...completedIds],
+      unlockedByPoints: [...unlockedByPoints]
+    }, { merge: true });
   } catch (err) {
     console.warn("Could not save progress:", err);
   }
 }
 
-// Firestore: Enrolled Class + Published Files
+// ─── FIRESTORE: ENROLLED CLASS ────────────────────────────────────────────────
 async function loadEnrolledClass() {
   enrolledClass = null;
 
   try {
     let studentData = null;
-
     const directSnap = await getDoc(doc(db, "students", currentUser.uid));
 
     if (directSnap.exists()) {
@@ -222,29 +342,17 @@ async function loadEnrolledClass() {
         collection(db, "students"),
         where("email", "==", currentUser.email)
       );
-
       const emailSnap = await getDocs(emailQuery);
 
       if (!emailSnap.empty) {
-        studentData = {
-          id: emailSnap.docs[0].id,
-          ...emailSnap.docs[0].data()
-        };
+        studentData = { id: emailSnap.docs[0].id, ...emailSnap.docs[0].data() };
       }
     }
 
-    console.log("Logged in email:", currentUser.email);
-    console.log("Student data found:", studentData);
-
-    if (!studentData || !studentData.classId) {
-      return;
-    }
+    if (!studentData || !studentData.classId) return;
 
     const classSnap = await getDoc(doc(db, "classes", studentData.classId));
-
-    if (!classSnap.exists()) {
-      return;
-    }
+    if (!classSnap.exists()) return;
 
     const classData = classSnap.data();
 
@@ -271,19 +379,15 @@ async function loadEnrolledClass() {
       instructorEmail: classData.instructorEmail || "",
       files
     };
-
-    console.log("Enrolled class loaded:", enrolledClass);
-
   } catch (err) {
     console.warn("Could not load enrolled class:", err);
   }
 }
 
-// Render
+// ─── RENDER ───────────────────────────────────────────────────────────────────
 function renderPage() {
   categoryTitle.textContent = currentCategory;
   categorySubtitle.textContent = "Complete each module in order to unlock the next.";
-
   renderBuiltInModules();
   renderClassModule();
 }
@@ -301,31 +405,47 @@ function renderBuiltInModules() {
   builtinModulesEl.innerHTML = modules.map((m, index) => {
     const key = moduleKey(m.category, m.moduleNo);
     const isDone = completedIds.has(key);
-    const isLocked = index > 0 && !completedIds.has(moduleKey(m.category, modules[index - 1].moduleNo));
+
+    // Natural unlock: first module always open, rest need previous done
+    const naturallyUnlocked = index === 0 || completedIds.has(moduleKey(m.category, modules[index - 1].moduleNo));
+    const forcedUnlocked = unlockedByPoints.has(key);
+    const isUnlocked = naturallyUnlocked || forcedUnlocked;
+    const isLocked = !isUnlocked;
 
     return `
       <button
         class="module-card ${isDone ? "is-done" : ""} ${isLocked ? "is-locked" : ""}"
         type="button"
         data-key="${escapeAttr(key)}"
-        ${isLocked ? "disabled" : ""}
+        data-locked="${isLocked}"
+        data-title="${escapeAttr(m.title)}"
         aria-label="${escapeAttr(m.title)}${isLocked ? " (locked)" : isDone ? " (completed)" : ""}"
       >
         <div class="module-number">${isDone ? "✓" : isLocked ? "🔒" : "M" + m.moduleNo}</div>
         <div class="module-info">
           <h4>${escapeHtml(m.title)}</h4>
           <p>${escapeHtml(m.description)}</p>
-          <span class="module-badge">${isDone ? "Completed" : isLocked ? "Locked" : "Built-in Module"}</span>
+          <span class="module-badge ${isDone ? "badge-done" : isLocked ? "badge-locked" : ""}">
+            ${isDone ? "Completed" : isLocked ? `Locked — Spend ${UNLOCK_COST} pts to unlock` : "Built-in Module"}
+          </span>
         </div>
+        ${isLocked ? `<span class="unlock-hint">🔓 ${UNLOCK_COST}pts</span>` : ""}
       </button>
     `;
   }).join("");
 
-  builtinModulesEl.querySelectorAll(".module-card:not([disabled])").forEach(card => {
+  builtinModulesEl.querySelectorAll(".module-card").forEach(card => {
     card.addEventListener("click", () => {
       const key = card.dataset.key;
-      const m = modules.find(mod => moduleKey(mod.category, mod.moduleNo) === key);
+      const isLocked = card.dataset.locked === "true";
+      const title = card.dataset.title;
 
+      if (isLocked) {
+        promptUnlock(key, title);
+        return;
+      }
+
+      const m = modules.find(mod => moduleKey(mod.category, mod.moduleNo) === key);
       if (m) {
         openReader({
           title: m.title,
@@ -341,17 +461,20 @@ function renderBuiltInModules() {
 function renderClassModule() {
   if (!enrolledClass) {
     classModuleEl.innerHTML = `
-      <p class="empty-text">No enrolled class yet. Join a class first to see instructor-posted files here.</p>
+      <div class="empty-class-card">
+        <p class="empty-text">No enrolled class yet.</p>
+        <p style="font-size:11px;color:var(--muted)">Tap <strong>+ Join Class</strong> above to enroll with your instructor's class code.</p>
+      </div>
     `;
     return;
   }
 
   if (normalize(enrolledClass.categoryName) !== normalize(currentCategory)) {
     classModuleEl.innerHTML = `
-      <p class="empty-text">
-        Your enrolled class is under <strong>${escapeHtml(enrolledClass.categoryName)}</strong>.
-        Switch to that tab to see its files.
-      </p>
+      <div class="empty-class-card">
+        <p class="empty-text">Your enrolled class is under <strong>${escapeHtml(enrolledClass.categoryName)}</strong>.</p>
+        <p style="font-size:11px;color:var(--muted)">Switch to that tab to see its files.</p>
+      </div>
     `;
     return;
   }
@@ -362,8 +485,8 @@ function renderClassModule() {
     classModuleEl.innerHTML = `
       <div class="empty-class-card">
         <h4>${escapeHtml(enrolledClass.className)}</h4>
-        <p>You are enrolled in this class, but your instructor hasn't published any files yet.</p>
-        <span class="module-badge">Class Code: ${escapeHtml(enrolledClass.classCode)}</span>
+        <p>You're enrolled, but your instructor hasn't published any files yet.</p>
+        <span class="module-badge">Code: ${escapeHtml(enrolledClass.classCode)}</span>
       </div>
     `;
     return;
@@ -379,13 +502,14 @@ function renderClassModule() {
         type="button"
         data-key="${escapeAttr(key)}"
         data-file-id="${escapeAttr(file.id)}"
+        data-locked="false"
         aria-label="${escapeHtml(file.title)}${isDone ? " (completed)" : ""}"
       >
         <div class="module-number">${isDone ? "✓" : "CR"}</div>
         <div class="module-info">
           <h4>${escapeHtml(file.title || "Untitled File")}</h4>
-          <p>${escapeHtml(enrolledClass.classCode ? "Class Code: " + enrolledClass.classCode : "Instructor-posted file")}</p>
-          <span class="module-badge">${isDone ? "Completed" : "My Class File"}</span>
+          <p>${escapeHtml(enrolledClass.classCode ? "Class: " + enrolledClass.classCode : "Instructor file")}</p>
+          <span class="module-badge ${isDone ? "badge-done" : ""}">${isDone ? "Completed" : "My Class File"}</span>
         </div>
       </button>
     `;
@@ -410,7 +534,7 @@ function renderClassModule() {
   });
 }
 
-// Reader
+// ─── READER ───────────────────────────────────────────────────────────────────
 function openReader(module) {
   openModuleKey = module.key || null;
 
@@ -428,9 +552,27 @@ function openReader(module) {
   }
 
   readerModal.classList.remove("hidden");
+  readerModal.querySelector(".reader-shell")?.scrollTo(0, 0);
 }
 
-// Helpers
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(message) {
+  const existing = document.querySelector(".toast-msg");
+  if (existing) existing.remove();
+
+  const toast = document.createElement("div");
+  toast.className = "toast-msg";
+  toast.textContent = message;
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.classList.add("show"), 10);
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 400);
+  }, 2800);
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
 function moduleKey(category, moduleNo) {
   return `${category}-${moduleNo}`;
 }

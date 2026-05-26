@@ -6,7 +6,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
 
 const auth = getAuth(app);
-const navContainer = document.getElementById("mobile-nav-container");
+
+const navContainer =
+  document.getElementById("mobile-nav-container") ||
+  document.getElementById("mobileNavContainer");
 
 let currentUser = null;
 
@@ -14,17 +17,20 @@ onAuthStateChanged(auth, (user) => {
   currentUser = user;
 });
 
-fetch("../student-components/mobile-nav.html")
-  .then(response => response.text())
-  .then(data => {
-    navContainer.innerHTML = data;
-
-    setActiveNav();
-    setupNavRoutes();
-  })
-  .catch(error => {
-    console.error("Mobile nav failed to load:", error);
-  });
+if (!navContainer) {
+  console.error("Mobile nav container not found.");
+} else {
+  fetch("../student-components/mobile-nav.html")
+    .then(response => response.text())
+    .then(data => {
+      navContainer.innerHTML = data;
+      setActiveNav();
+      setupNavRoutes();
+    })
+    .catch(error => {
+      console.error("Mobile nav failed to load:", error);
+    });
+}
 
 function setActiveNav() {
   const currentPage = window.location.pathname.split("/").pop();
@@ -34,8 +40,8 @@ function setActiveNav() {
     "quiz.html": "quiz",
     "game.html": "game",
     "flashcards.html": "game",
-    "exam.html": "game",
-    "reviewer-files.html": "files",
+    "exam.html": "exam",
+    "exam-simulation.html": "exam",
     "profile.html": "profile"
   };
 
@@ -50,19 +56,16 @@ function setActiveNav() {
 }
 
 function setupNavRoutes() {
-
   const routes = {
     home: "./home.html",
     quiz: "./quiz.html",
     game: "./game.html",
-    files: "./reviewer-files.html",
+    exam: "./exam.html",
     profile: "./profile.html"
   };
 
   document.querySelectorAll("[data-page]").forEach(button => {
-
     button.addEventListener("click", () => {
-
       const page = button.dataset.page;
 
       if (page === "home") {
@@ -73,7 +76,7 @@ function setupNavRoutes() {
       if (!currentUser) {
         localStorage.setItem(
           "leaflet_redirect_after_login",
-          window.location.href
+          routes[page] || "./home.html"
         );
 
         window.location.href = "./student-login.html";
@@ -83,6 +86,5 @@ function setupNavRoutes() {
       window.location.href =
         routes[page] || "./home.html";
     });
-
   });
 }

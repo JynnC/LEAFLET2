@@ -1,24 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Poppins:wght@400;600;700;800&display=swap');
+
 :root {
-  --bg: #f5f6ee;
+  --bg: #f0f4e8;
   --card: #ffffff;
   --green-dark: #143d02;
-  --green: #497b1d;
+  --green: #3d7015;
+  --green-mid: #5a9428;
+  --green-light: #e8f2d6;
   --soft: #dde7cc;
-  --line: #a9bf8b;
+  --line: #b8cfa0;
   --text: #1d2b17;
   --muted: #65745f;
-  --wrong: #a36e6e;
-  --gold: #ffba08;
+  --wrong: #c0544e;
+  --wrong-light: #fdecea;
+  --gold: #e8a800;
   --silver: #9fa7a3;
   --bronze: #b87333;
+  --shadow-sm: 0 2px 8px rgba(20, 61, 2, 0.08);
+  --shadow-md: 0 6px 20px rgba(20, 61, 2, 0.12);
+  --shadow-lg: 0 12px 32px rgba(20, 61, 2, 0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
   margin: 0;
   min-height: 100%;
   background: var(--bg);
@@ -28,13 +38,16 @@ body {
 
 body {
   overflow: hidden;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(90, 148, 40, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(20, 61, 2, 0.06) 0%, transparent 50%);
 }
 
 .app-shell {
   width: 100vw;
   min-height: 100dvh;
-  background: var(--bg);
-  padding: calc(14px + env(safe-area-inset-top)) 14px calc(82px + env(safe-area-inset-bottom));
+  background: transparent;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(82px + env(safe-area-inset-bottom));
   position: relative;
   overflow-y: auto;
 }
@@ -43,45 +56,62 @@ body {
   display: none !important;
 }
 
+/* ── TOP BAR ── */
+
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 4px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .brand img {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(20, 61, 2, 0.2));
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 18px;
+  font-family: "Nunito", sans-serif;
+  font-size: 19px;
+  font-weight: 900;
   line-height: 1;
   color: var(--green-dark);
+  letter-spacing: -0.3px;
 }
 
 .brand span {
-  font-size: 8px;
-  letter-spacing: 1px;
+  font-size: 7.5px;
+  letter-spacing: 1.5px;
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 13px;
   font-weight: 800;
   color: var(--green-dark);
+}
+
+#pointsText {
+  background: var(--green-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .profile-btn {
@@ -89,34 +119,55 @@ body {
   height: 34px;
   border: 0;
   border-radius: 50%;
-  background: var(--green-dark);
+  background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
   color: #fff;
-  font-weight: 800;
+  font-weight: 900;
+  font-family: "Nunito", sans-serif;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(20, 61, 2, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profile-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(20, 61, 2, 0.3);
 }
 
 .back-btn {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 50%;
-  background: var(--green-dark);
+  background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
   color: #fff;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
-  margin-top: 12px;
+  margin-top: 10px;
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+  display: grid;
+  place-items: center;
 }
+
+.back-btn:hover {
+  transform: scale(1.08);
+}
+
+/* ── CENTER TITLE ── */
 
 .center-title {
   text-align: center;
-  margin: 6px 0 18px;
+  margin: 8px 0 18px;
 }
 
 .center-title h2 {
   margin: 0;
+  font-family: "Nunito", sans-serif;
   color: var(--green-dark);
-  font-size: 20px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
 }
 
 .center-title p {
@@ -127,45 +178,64 @@ body {
 
 .mini-btn {
   margin-top: 8px;
-  border: 1px solid #c7d8b2;
+  border: 1px solid var(--line);
   background: #fff;
   color: var(--green-dark);
-  border-radius: 999px;
-  height: 25px;
+  border-radius: var(--radius-pill);
+  height: 26px;
   padding: 0 18px;
   font-family: inherit;
   font-size: 10px;
   cursor: pointer;
-  box-shadow: 0 3px 8px rgba(20, 61, 2, 0.09);
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* PROFILE SCREEN */
-
-.level-card,
-.achievements-card,
-.result-card {
-  background: #fff;
-  border: 1px solid #e1ead8;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 5px 15px rgba(20, 61, 2, 0.08);
+.mini-btn:hover {
+  background: var(--green-light);
+  box-shadow: var(--shadow-md);
 }
+
+/* ── PROFILE SCREEN ── */
 
 .level-card {
+  background: linear-gradient(135deg, #fff 60%, var(--green-light) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.level-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(90, 148, 40, 0.08);
 }
 
 .medal-icon {
-  font-size: 42px;
+  font-size: 44px;
+  filter: drop-shadow(0 3px 6px rgba(20, 61, 2, 0.2));
+  flex-shrink: 0;
 }
 
 .level-card h3,
 .achievements-card h3 {
   margin: 0 0 12px;
-  font-size: 15px;
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
   color: var(--green-dark);
+  letter-spacing: -0.2px;
 }
 
 .level-grid {
@@ -175,304 +245,428 @@ body {
   font-size: 11px;
 }
 
-.level-grid span,
-.level-grid strong {
-  color: var(--green-dark);
+.level-grid span {
+  color: var(--muted);
+  font-weight: 600;
 }
 
-.level-grid span {
+.level-grid strong {
+  color: var(--green-dark);
   font-weight: 800;
 }
 
 .points-strip {
   margin: 14px 0;
-  height: 34px;
-  border: 1px solid #d5e2c8;
-  border-radius: 999px;
-  background: #fff;
-  padding: 0 14px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #fff, var(--green-light));
+  padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--green-dark);
   font-size: 10px;
-  box-shadow: 0 4px 12px rgba(20, 61, 2, 0.07);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
 }
 
 .points-strip strong {
-  font-size: 11px;
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.achievements-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
 }
 
 .badge-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px 10px;
+  gap: 14px 8px;
 }
 
-.badge-item {
-  text-align: center;
+.achievement-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: transform 0.15s ease;
 }
 
-.badge-icon {
-  height: 42px;
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-  margin-bottom: 6px;
+.achievement-item.unlocked {
+  background: var(--green-light);
+  border-color: var(--line);
 }
 
-.badge-item strong {
-  display: block;
-  font-size: 9px;
+.achievement-item.locked {
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+  opacity: 0.6;
+}
+
+.achievement-icon {
+  font-size: 28px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.achievement-item strong {
+  font-size: 8.5px;
   color: var(--green-dark);
-  line-height: 1.25;
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 800;
 }
 
 .legend-card {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 18px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
 }
 
-.legend-card div {
+.badge-row {
   display: grid;
   grid-template-columns: 34px 1fr auto;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
-.legend-card p {
-  margin: 0;
+.badge-row span:not(.badge-shape) {
   font-size: 11px;
+  font-weight: 700;
   color: var(--green-dark);
 }
 
-.legend-card small {
-  font-size: 10px;
-  color: var(--green-dark);
+.badge-row small {
+  font-size: 9.5px;
+  color: var(--muted);
 }
 
-.rank-shape {
-  width: 28px;
-  height: 28px;
-  border: 4px solid var(--line);
-  border-radius: 8px;
+.badge-shape {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--line);
+  border-radius: 7px;
   transform: rotate(45deg);
   background: transparent;
+  display: inline-block;
 }
 
-.rank-shape.gold {
-  border-color: var(--gold);
-}
+.badge-shape.gold   { border-color: var(--gold); box-shadow: 0 0 8px rgba(232,168,0,0.3); }
+.badge-shape.silver { border-color: var(--silver); }
+.badge-shape.bronze { border-color: var(--bronze); }
 
-.rank-shape.silver {
-  border-color: var(--silver);
-}
-
-.rank-shape.bronze {
-  border-color: var(--bronze);
-}
+/* ── BUTTONS ── */
 
 .primary-btn,
 .outline-btn {
-  height: 42px;
-  border-radius: 11px;
-  font-family: inherit;
-  font-weight: 800;
+  height: 44px;
+  border-radius: 12px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
   cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .primary-btn {
   border: 0;
-  background: var(--green);
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
   color: #fff;
+  box-shadow: 0 4px 14px rgba(20, 61, 2, 0.3);
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(20, 61, 2, 0.35);
+  filter: brightness(1.05);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(20, 61, 2, 0.2);
 }
 
 .outline-btn {
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   background: #fff;
   color: var(--green-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.outline-btn:hover {
+  background: var(--green-light);
+  border-color: var(--green);
 }
 
 #startGameBtn {
   width: 72%;
   display: block;
-  margin: 12px auto 0;
+  margin: 14px auto 0;
 }
 
-/* ARENA SCREEN */
+/* ── ARENA SCREEN ── */
 
 .arena-progress {
   display: grid;
   grid-template-columns: 80px 1fr 45px;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .timer-pill {
-  height: 28px;
-  background: var(--green-dark);
+  height: 30px;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
   color: #fff;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
+  font-family: "Nunito", sans-serif;
   font-size: 11px;
   font-weight: 900;
+  box-shadow: 0 2px 8px rgba(20, 61, 2, 0.25);
+  letter-spacing: 0.5px;
 }
 
 .progress-line {
-  height: 7px;
+  height: 8px;
   border: 1px solid var(--line);
-  background: #e4e9d9;
-  border-radius: 999px;
+  background: #e4ead4;
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
-#arenaProgressFill {
+#progressFill {
   height: 100%;
   width: 0%;
-  background: var(--green);
+  background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
   border-radius: inherit;
-  transition: width 0.2s ease;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#roundCounter {
+#roundCount {
+  font-family: "Nunito", sans-serif;
   font-size: 11px;
+  font-weight: 900;
   color: var(--green-dark);
   text-align: right;
 }
 
 .combo-bar {
-  background: var(--green);
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
   color: #fff;
-  border-radius: 8px;
-  min-height: 36px;
-  padding: 8px 12px;
+  border-radius: 12px;
+  min-height: 38px;
+  padding: 8px 14px;
   margin: 10px 0 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 11px;
   font-weight: 900;
+  box-shadow: 0 4px 14px rgba(20, 61, 2, 0.22);
 }
 
 .category-chip {
   width: fit-content;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   background: #fff;
   color: var(--green-dark);
-  border-radius: 999px;
-  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
   font-size: 10px;
-  margin-bottom: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
 }
 
 .question-card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 20px 14px;
+  border-radius: var(--radius);
+  padding: 22px 16px;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(20, 61, 2, 0.07);
+  box-shadow: var(--shadow-md);
   margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
 }
 
 .question-card p {
   margin: 0;
   color: var(--green-dark);
+  font-family: "Nunito", sans-serif;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   font-weight: 800;
 }
 
 .answers-list {
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 
 .answer-btn {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 39px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  min-height: 42px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
   background: #fff;
-  padding: 10px 12px;
+  padding: 10px 14px;
   text-align: left;
   font-family: inherit;
   color: var(--green-dark);
   cursor: pointer;
-  box-shadow: 0 3px 9px rgba(20, 61, 2, 0.06);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.answer-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--green);
+  box-shadow: var(--shadow-md);
+  background: var(--green-light);
+}
+
+.answer-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .answer-btn .letter {
-  width: 18px;
-  font-size: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green-light);
+  border: 1px solid var(--line);
+  font-size: 9px;
   font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--green-dark);
+  transition: background 0.15s ease;
 }
 
 .answer-btn .answer-text {
   flex: 1;
-  font-size: 10px;
-  line-height: 1.35;
+  font-size: 10.5px;
+  line-height: 1.4;
+  font-weight: 600;
 }
 
-.answer-btn.selected,
 .answer-btn.correct {
-  background: var(--green);
+  background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
   color: #fff;
-  border-color: var(--green);
+  border-color: var(--green-dark);
+  box-shadow: 0 4px 14px rgba(20, 61, 2, 0.3);
+}
+
+.answer-btn.correct .letter {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
 }
 
 .answer-btn.wrong {
   background: var(--wrong);
   color: #fff;
   border-color: var(--wrong);
+  box-shadow: 0 4px 12px rgba(192, 84, 78, 0.3);
 }
 
+.answer-btn.wrong .letter {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+/* ── XP PANEL ── */
+
 .feedback-card {
-  margin-top: 16px;
-  background: var(--green);
-  border-radius: 13px;
-  padding: 15px;
+  margin-top: 14px;
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
+  border-radius: var(--radius);
+  padding: 16px;
   color: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
   min-height: 66px;
+  box-shadow: 0 6px 18px rgba(20, 61, 2, 0.28);
+  animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .feedback-card strong {
   display: block;
+  font-family: "Nunito", sans-serif;
   font-size: 12px;
+  font-weight: 900;
 }
 
 .feedback-card span {
   display: block;
   font-size: 9px;
   margin-top: 3px;
-  color: #edf5e8;
+  color: rgba(255,255,255,0.75);
 }
 
 .feedback-card b {
-  font-size: 23px;
+  font-family: "Nunito", sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
 }
 
 .tip-card {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-top: 12px;
+  margin-top: 10px;
   border: 1px solid var(--line);
-  background: #eaf3df;
-  border-radius: 10px;
-  padding: 10px;
+  background: linear-gradient(135deg, #f4f9eb, #eef5e0);
+  border-radius: 11px;
+  padding: 11px 12px;
 }
 
 .tip-card strong {
-  font-size: 10px;
+  font-size: 9.5px;
+  font-weight: 800;
   color: var(--green-dark);
 }
 
@@ -480,51 +674,75 @@ body {
   margin: 0;
   font-size: 9px;
   color: #3c4a35;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .arena-btn {
   width: 72%;
   display: block;
-  margin: 20px auto 0;
+  margin: 18px auto 0;
 }
 
-/* RESULT SCREEN */
+/* ── RESULT SCREEN ── */
 
 .result-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-lg);
   margin-top: 40px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
 }
 
 .result-card h2 {
-  margin: 0;
-  font-size: 20px;
+  margin: 0 0 4px;
+  font-family: "Nunito", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
   color: var(--green-dark);
+  letter-spacing: -0.4px;
 }
 
 .big-xp {
-  margin: 16px auto 8px;
+  margin: 16px auto 10px;
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: #e3efd8;
+  background: radial-gradient(circle, var(--green-light) 60%, #d4e9bc 100%);
+  border: 3px solid var(--line);
   color: var(--green-dark);
   display: grid;
   place-items: center;
-  font-size: 30px;
+  font-family: "Nunito", sans-serif;
+  font-size: 28px;
   font-weight: 900;
+  box-shadow: 0 6px 20px rgba(20, 61, 2, 0.18);
 }
 
 .result-card p {
   margin: 0 0 14px;
   font-size: 11px;
   color: var(--muted);
+  line-height: 1.5;
 }
 
 .result-card button {
   width: 100%;
   margin-top: 10px;
 }
+
+/* ── MEDIA QUERY ── */
 
 @media (min-width: 520px) {
   .app-shell {

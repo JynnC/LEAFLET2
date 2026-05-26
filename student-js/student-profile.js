@@ -17,140 +17,285 @@ import {
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const profileInitial = document.getElementById("profileInitial");
-const fullNameInput = document.getElementById("fullNameInput");
-const dobInput = document.getElementById("dobInput");
-const mobileInput = document.getElementById("mobileInput");
-const emailInput = document.getElementById("emailInput");
-const profilePreview = document.getElementById("profilePreview");
-const genderCards = document.querySelectorAll(".gender-card");
+const profileInitial =
+  document.getElementById("profileInitial");
+
+const fullNameInput =
+  document.getElementById("fullNameInput");
+
+const dobInput =
+  document.getElementById("dobInput");
+
+const mobileInput =
+  document.getElementById("mobileInput");
+
+const emailInput =
+  document.getElementById("emailInput");
+
+const profilePreview =
+  document.getElementById("profilePreview");
+
+const genderCards =
+  document.querySelectorAll(".gender-card");
+
+const saveBtn =
+  document.getElementById("saveBtn");
+
+const photoInput =
+  document.getElementById("photoInput");
 
 let currentUser = null;
 
+/* FLASH */
+
 function showFlash(message, type = "success") {
-  let box = document.querySelector(".flash-box");
+
+  let box =
+    document.querySelector(".flash-box");
 
   if (!box) {
-    box = document.createElement("div");
+
+    box =
+      document.createElement("div");
+
     box.className = "flash-box";
+
     document.body.appendChild(box);
+
   }
 
-  box.innerHTML = `<div class="flash ${type}">${message}</div>`;
+  box.innerHTML =
+    `<div class="flash ${type}">
+      ${message}
+    </div>`;
 
   setTimeout(() => {
     box.innerHTML = "";
   }, 3000);
+
 }
+
+/* GENDER */
 
 function setActiveGender(gender) {
+
   genderCards.forEach((card) => {
-    card.classList.toggle("active", card.dataset.gender === gender);
+
+    card.classList.toggle(
+      "active",
+      card.dataset.gender === gender
+    );
+
   });
+
 }
 
-window.selectGender = function selectGender(selectedCard) {
-  const cards = document.querySelectorAll(".gender-card");
-  cards.forEach((card) => card.classList.remove("active"));
-  selectedCard.classList.add("active");
+window.selectGender = function(card) {
+
+  setActiveGender(card.dataset.gender);
+
 };
+
+/* LOAD PROFILE */
 
 async function loadProfileData(user) {
-  const userRef = doc(db, "users", user.uid);
-  const userSnap = await getDoc(userRef);
 
-  let profileData = null;
+  const userRef =
+    doc(db, "users", user.uid);
 
-  if (userSnap.exists()) {
-    profileData = userSnap.data();
-  } else {
-    const studentRef = doc(db, "students", user.uid);
-    const studentSnap = await getDoc(studentRef);
-    if (studentSnap.exists()) {
-      profileData = studentSnap.data();
-    }
+  const userSnap =
+    await getDoc(userRef);
+
+  const data =
+    userSnap.exists()
+      ? userSnap.data()
+      : {};
+
+  fullNameInput.value =
+    data.fullName || "";
+
+  dobInput.value =
+    data.dob || "";
+
+  mobileInput.value =
+    data.mobile || "";
+
+  emailInput.value =
+    user.email || "";
+
+  if (data.gender) {
+
+    setActiveGender(data.gender);
+
   }
 
-  const authName = user.displayName || "";
-  const authEmail = user.email || "";
-  const initialData = {
-    fullName: authName,
-    dob: "",
-    gender: "",
-    mobile: "",
-    email: authEmail,
-    photoURL: user.photoURL || ""
-  };
+  if (data.photoURL) {
 
-  profileData = {
-    ...initialData,
-    ...(profileData || {})
-  };
+    profilePreview.src =
+      data.photoURL;
 
-  profileInitial.textContent = (profileData.fullName || profileData.email || "?")[0]?.toUpperCase() || "?";
-  fullNameInput.value = profileData.fullName || "";
-  dobInput.value = profileData.dob || "";
-  mobileInput.value = profileData.mobile || "";
-  emailInput.value = profileData.email || "";
-
-  if (profileData.gender) {
-    setActiveGender(profileData.gender);
   }
 
-  if (profileData.photoURL) {
-    profilePreview.src = profileData.photoURL;
-  }
+  const initial =
+    (data.fullName || user.email || "?")
+      .charAt(0)
+      .toUpperCase();
+
+  profileInitial.textContent =
+    initial;
+
 }
 
-window.saveProfile = async function saveProfile() {
-  if (!currentUser) {
-    showFlash("No user is signed in.", "warning");
-    return;
-  }
+/* SAVE */
 
-  const gender = document.querySelector(".gender-card.active")?.dataset.gender || "";
-  const profileData = {
-    uid: currentUser.uid,
-    fullName: fullNameInput.value.trim(),
-    dob: dobInput.value.trim(),
-    gender,
-    mobile: mobileInput.value.trim(),
-    email: emailInput.value.trim(),
-    updatedAt: serverTimestamp()
-  };
+window.saveProfile =
+  async function() {
 
-  try {
-    await setDoc(doc(db, "users", currentUser.uid), profileData, { merge: true });
+    if (!currentUser) return;
 
-    if (currentUser.displayName !== profileData.fullName && profileData.fullName) {
-      await updateProfile(currentUser, { displayName: profileData.fullName });
+    try {
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+
+      const gender =
+        document.querySelector(".gender-card.active")
+          ?.dataset.gender || "";
+
+      const profileData = {
+
+        uid: currentUser.uid,
+
+        fullName:
+          fullNameInput.value.trim(),
+
+        dob:
+          dobInput.value.trim(),
+
+        mobile:
+          mobileInput.value.trim(),
+
+        gender,
+
+        email:
+          currentUser.email,
+
+        updatedAt:
+          serverTimestamp()
+
+      };
+
+      await setDoc(
+        doc(db, "users", currentUser.uid),
+        profileData,
+        { merge: true }
+      );
+
+      await updateProfile(
+        currentUser,
+        {
+          displayName:
+            profileData.fullName
+        }
+      );
+
+      profileInitial.textContent =
+        profileData.fullName
+          .charAt(0)
+          .toUpperCase();
+
+      showFlash(
+        "Profile updated successfully.",
+        "success"
+      );
+
+    } catch (error) {
+
+      console.error(error);
+
+      showFlash(
+        "Failed to save profile.",
+        "error"
+      );
+
+    } finally {
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save Changes";
+
     }
 
-    showFlash("Profile saved successfully.", "success");
-  } catch (error) {
-    console.error("Failed to save profile:", error);
-    showFlash("Could not save profile. Please try again.", "error");
+};
+
+/* DISCARD */
+
+window.loadProfile =
+  function() {
+
+    window.location.reload();
+
+};
+
+/* BACK */
+
+window.goBack =
+  function() {
+
+    window.history.back();
+
+};
+
+/* PHOTO */
+
+window.uploadPhoto =
+  function() {
+
+    photoInput.click();
+
+};
+
+photoInput.addEventListener(
+  "change",
+  (event) => {
+
+    const file =
+      event.target.files[0];
+
+    if (!file) return;
+
+    const reader =
+      new FileReader();
+
+    reader.onload = (e) => {
+
+      profilePreview.src =
+        e.target.result;
+
+    };
+
+    reader.readAsDataURL(file);
+
   }
-};
+);
 
-window.loadProfile = function loadProfile() {
-  window.location.reload();
-};
+/* AUTH */
 
-window.goBack = function goBack() {
-  window.history.back();
-};
+onAuthStateChanged(
+  auth,
+  async (user) => {
 
-window.uploadPhoto = function uploadPhoto() {
-  showFlash("Photo upload is not available yet.", "info");
-};
+    if (!user) {
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    window.location.href = "./student-login.html";
-    return;
+      window.location.href =
+        "./student-login.html";
+
+      return;
+
+    }
+
+    currentUser = user;
+
+    await loadProfileData(user);
+
   }
-
-  currentUser = user;
-  await loadProfileData(user);
-});
+);

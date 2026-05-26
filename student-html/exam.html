@@ -3,214 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exam Simulation</title>
+
+  <title>LeafLET — Exam Simulation</title>
+
   <link rel="stylesheet" href="../student-css/exam-simulation.css" />
-  <link rel="stylesheet" href="../student-components/mobile-nav.css">
-
-  <style>
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-    }
-
-    .brand h1,
-    .brand p,
-    .brand span {
-      margin: 0;
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      line-height: 1;
-      color: #24480D;
-      font-weight: 700;
-    }
-
-    .brand span,
-    .brand .brand-tagline {
-      display: block;
-      margin-top: 2px;
-      font-size: 8px;
-      color: #666;
-      letter-spacing: 1px;
-    }
-
-    .profile-btn {
-      width: 34px;
-      height: 34px;
-      border: 0;
-      border-radius: 50%;
-      background: #143d02;
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-  </style>
+  <link rel="stylesheet" href="../student-components/mobile-nav.css" />
 </head>
+
 <body class="exam-page">
 
   <div class="phone">
 
     <div class="exam-scroll">
 
+      <!-- TOP BAR -->
       <header class="top-bar">
+
         <div class="brand">
           <img src="../assets/images/LOGO.png" alt="LeafLET Logo">
+
           <div>
             <h1>LeafLET</h1>
             <span>LET REVIEWER</span>
           </div>
         </div>
 
-        <button class="profile-btn" id="profileBtn" type="button">
+        <button class="profile-btn" id="profileBtn">
           <span id="profileInitial">?</span>
         </button>
+
       </header>
 
+      <!-- TITLE -->
       <div class="title-row">
-        <button type="button" class="back-btn" aria-label="Back">‹</button>
+
+        <button class="back-btn" id="backBtn">
+          ‹
+        </button>
+
         <div class="title-block">
           <h2>Exam Simulation</h2>
-          <p class="subtitle-slot">
-            <span class="subtitle-text">LET Mock Examination</span>
+          <p class="subtitle-text" id="examSubtitle">
+            LET Mock Examination
           </p>
         </div>
+
       </div>
 
+      <!-- TIMER -->
       <div class="timer-pill">
-        <span class="timer-icon" aria-hidden="true"></span>
-        <span class="timer-value">02:45:32</span>
-      </div>
-
-      <div class="progress-header">
-        <span class="q-count">Question 30/100</span>
-        <span class="pct-slot">
-          <span class="pct-value">100%</span>
+        <span class="timer-value" id="timer">
+          02:00:00
         </span>
       </div>
-      <div class="progress-bar-wrap" aria-label="Progress">
-        <div class="progress-bar-fill"></div>
+
+      <!-- PROGRESS -->
+      <div class="progress-header">
+
+        <span class="q-count" id="questionCount">
+          Question 1/10
+        </span>
+
+        <span class="pct-value" id="progressPercent">
+          10%
+        </span>
+
       </div>
 
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <!-- CATEGORY -->
       <div class="category-chip">
-        <span class="category-label">General Education</span>
+        <span class="category-label" id="categoryLabel">
+          General Education
+        </span>
       </div>
 
-      <section class="question-panel" aria-label="Question area">
-        <p class="question-text">According to Piaget’s theory of cognitive development, at what stage do children begin to think logically about concrete events?</p>
+      <!-- QUESTION -->
+      <section class="question-panel">
+
+        <p class="question-text" id="questionText">
+          Loading question...
+        </p>
+
       </section>
 
-      <div class="options" role="radiogroup" aria-label="Answer choices">
-        <button type="button" class="option-btn" aria-label="Option A">
-          <span class="option-letter">A.</span>
-          <span class="option-text">Sensorimotor Stage</span>
-        </button>
-        <button type="button" class="option-btn" aria-label="Option B">
-          <span class="option-letter">B.</span>
-          <span class="option-text">Preoperational Stage</span>
-        </button>
-        <button type="button" class="option-btn" aria-label="Option C">
-          <span class="option-letter">C.</span>
-          <span class="option-text">Concrete Operational Stage</span>
-        </button>
-        <button type="button" class="option-btn" aria-label="Option D">
-          <span class="option-letter">D.</span>
-          <span class="option-text">Formal Operational Stage</span>
-        </button>
+      <!-- OPTIONS -->
+      <div class="options" id="optionsContainer">
       </div>
 
+      <!-- BUTTONS -->
       <div class="row-actions">
-        <button type="button" class="btn-outline">Previous Question</button>
-        <button type="button" class="btn-solid">Next Question</button>
+
+        <button class="btn-outline" id="prevBtn">
+          Previous
+        </button>
+
+        <button class="btn-solid" id="nextBtn">
+          Next
+        </button>
+
       </div>
 
+      <!-- LINKS -->
       <div class="links-row">
-        <button type="button" class="link-flag">Flag this Question</button>
-        <button type="button" class="link-exit">Exit Exam</button>
+
+        <button class="link-flag">
+          Flag this Question
+        </button>
+
+        <button class="link-exit" id="exitBtn">
+          Exit Exam
+        </button>
+
       </div>
 
     </div>
 
-    <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item" type="button" data-page="home">
-        <svg viewBox="0 0 24 24" class="nav-svg">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9.5V21h14V9.5"></path>
-        </svg>
-      </button>
-
-      <button class="nav-item" type="button" data-page="tasks">
-        <svg viewBox="0 0 24 24" class="nav-svg">
-          <path d="M9 6h11"></path>
-          <path d="M9 12h11"></path>
-          <path d="M9 18h11"></path>
-          <path d="M4 6h.01"></path>
-          <path d="M4 12h.01"></path>
-          <path d="M4 18h.01"></path>
-        </svg>
-      </button>
-
-      <button class="game-btn" type="button" data-page="game">
-        <svg viewBox="0 0 24 24" class="game-svg">
-          <path d="M6 12h4"></path>
-          <path d="M8 10v4"></path>
-          <path d="M15 11h.01"></path>
-          <path d="M18 13h.01"></path>
-          <path d="M7 18l-3-6 3-6h10l3 6-3 6z"></path>
-        </svg>
-      </button>
-
-      <button class="nav-item" type="button" data-page="files">
-        <svg viewBox="0 0 24 24" class="nav-svg">
-          <path d="M8 6h13"></path>
-          <path d="M8 12h13"></path>
-          <path d="M8 18h13"></path>
-          <path d="M3 6h.01"></path>
-          <path d="M3 12h.01"></path>
-          <path d="M3 18h.01"></path>
-        </svg>
-      </button>
-
-      <button class="nav-item" type="button" data-page="profile">
-        <svg viewBox="0 0 24 24" class="nav-svg">
-          <path d="M20 21a8 8 0 0 0-16 0"></path>
-          <circle cx="12" cy="8" r="4"></circle>
-        </svg>
-      </button>
-    </nav>
+    <!-- MOBILE NAV -->
+    <div id="mobileNavContainer"></div>
 
   </div>
 
-  <script>
-    const optionContainer = document.querySelector('.options');
-    if (optionContainer) {
-      optionContainer.addEventListener('click', (event) => {
-        const button = event.target.closest('.option-btn');
-        if (!button) return;
+  <script type="module" src="../student-js/exam-simulation.js"></script>
 
-        optionContainer.querySelectorAll('.option-btn.selected').forEach((btn) => {
-          btn.classList.remove('selected');
-        });
-
-        button.classList.add('selected');
-      });
-    }
-  </script>
 </body>
 </html>
