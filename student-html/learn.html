@@ -17,17 +17,38 @@
   <main class="learn-shell">
 
     <!-- TOP BAR -->
-    <header class="top-bar">
-      <button class="back-btn" id="backBtn" type="button">‹</button>
-      <div class="top-bar-info">
-        <h1>Read & Learn</h1>
-        <p>Complete each module in order to unlock the next.</p>
+    <div class="top-bar">
+      <div class="brand">
+        <img
+          src="../assets/images/LOGO.png"
+          alt="LeafLET Logo"
+        >
+        <div>
+          <h1>LeafLET</h1>
+          <span>LET REVIEWER</span>
+        </div>
       </div>
-      <!-- Points badge: shows points from game, clickable to see game page -->
-      <a class="points-badge" id="pointsBadge" href="./game.html" title="Your points — earn more in the Game Arena">
-        0 ⚡
-      </a>
-    </header>
+
+      <div class="top-actions">
+        <!-- Points badge: shows points from game, clickable to see game page -->
+        <a class="points-badge" id="pointsBadge" href="./game.html" title="Your points — earn more in the Game Arena">
+          0 ⚡
+        </a>
+
+        <button
+          class="profile-btn"
+          id="profileBtn"
+          type="button"
+        >
+          <span id="profileInitial">?</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="page-header">
+      <button class="back-btn" id="backBtn" type="button">‹</button>
+      <div class="page-title">Read & Learn</div>
+    </div>
 
     <!-- CATEGORY TABS -->
     <section class="category-tabs">
