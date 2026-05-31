@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Poppins:wght@400;600;700;800&display=swap');
 
 :root {
-  --bg: #f5f6ee;
+  --bg: #f0f4e8;
   --card: #ffffff;
   --green-dark: #143d02;
-  --green: #497b1d;
-  --green-mid: #5d8e33;
+  --green: #3d7015;
+  --green-mid: #5a9428;
   --green-light: #e8f2d6;
   --soft: #dde7cc;
-  --line: #a9bf8b;
+  --line: #b8cfa0;
   --text: #1d2b17;
   --muted: #65745f;
   --wrong: #c0544e;
@@ -24,7 +24,6 @@
   --radius-pill: 999px;
 }
 
-
 * {
   box-sizing: border-box;
 }
@@ -39,15 +38,15 @@ html, body {
 
 body {
   overflow: hidden;
-  display: flex;
-  justify-content: center;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(90, 148, 40, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(20, 61, 2, 0.06) 0%, transparent 50%);
 }
 
 .app-shell {
-  width: 100%;
-  max-width: 430px;
+  width: 100vw;
   min-height: 100dvh;
-  background: var(--bg);
+  background: transparent;
   padding: calc(14px + env(safe-area-inset-top)) 16px calc(82px + env(safe-area-inset-bottom));
   position: relative;
   overflow-y: auto;
@@ -63,34 +62,38 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 4px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .brand img {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(20, 61, 2, 0.2));
 }
 
 .brand h1 {
   margin: 0;
+  font-family: "Nunito", sans-serif;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 900;
+  line-height: 1;
   color: var(--green-dark);
+  letter-spacing: -0.3px;
 }
 
 .brand span {
-  display: block;
-  margin: 0;
-  line-height: 1;
-  font-size: 9px;
-  letter-spacing: 1px;
+  font-size: 7.5px;
+  letter-spacing: 1.5px;
   color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .top-actions {
@@ -112,65 +115,43 @@ body {
 }
 
 .profile-btn {
-
-  width: 40px;
-  height: 40px;
-
-  border: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
   border-radius: 50%;
-
-  background: var(--green-dark);
-
-  color: white;
-
-  font-weight: 700;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+  color: #fff;
+  font-weight: 900;
+  font-family: "Nunito", sans-serif;
   cursor: pointer;
-
+  box-shadow: 0 2px 8px rgba(20, 61, 2, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.page-header {
-
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-bottom: 24px;
-
+.profile-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(20, 61, 2, 0.3);
 }
 
 .back-btn {
-
-  position: absolute;
-  left: 0;
-
-  width: 38px;
-  height: 38px;
-
+  width: 28px;
+  height: 28px;
+  border: 0;
   border-radius: 50%;
-
-  background: var(--green-dark);
-
-  color: white;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 22px;
-
+  background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 10px;
   cursor: pointer;
-
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease;
+  display: grid;
+  place-items: center;
 }
 
-.page-title {
-
-  font-size: 22px;
-  font-weight: 700;
-
-  color: var(--green-dark);
-
+.back-btn:hover {
+  transform: scale(1.08);
 }
 
 /* ── CENTER TITLE ── */
@@ -178,10 +159,6 @@ body {
 .center-title {
   text-align: center;
   margin: 8px 0 18px;
-}
-
-#profileScreen .center-title h2 {
-  display: none;
 }
 
 .center-title h2 {
@@ -396,22 +373,23 @@ body {
 
 /* ── BUTTONS ── */
 
-.btn-outline {
-
-  background: white;
-
-  border:
-    1.5px solid var(--green);
-
-  color: var(--green);
-
+.primary-btn,
+.outline-btn {
+  height: 44px;
+  border-radius: 12px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-.btn-primary {
-
-  background: var(--green);
-  color: white;
-
+.primary-btn {
+  border: 0;
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(20, 61, 2, 0.3);
 }
 
 .primary-btn:hover {
@@ -425,16 +403,23 @@ body {
   box-shadow: 0 2px 8px rgba(20, 61, 2, 0.2);
 }
 
+.outline-btn {
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--green-dark);
+  box-shadow: var(--shadow-sm);
+}
+
 .outline-btn:hover {
   background: var(--green-light);
   border-color: var(--green);
 }
 
 #startGameBtn {
-  background: var(--green);
-  color: white;
+  width: 72%;
+  display: block;
+  margin: 14px auto 0;
 }
-
 
 /* ── ARENA SCREEN ── */
 

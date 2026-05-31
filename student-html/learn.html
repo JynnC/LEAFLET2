@@ -17,6 +17,7 @@
   <main class="learn-shell">
 
     <!-- TOP BAR -->
+<<<<<<< HEAD
     <div class="top-bar">
       <div class="brand">
         <img
@@ -49,6 +50,19 @@
       <button class="back-btn" id="backBtn" type="button">‹</button>
       <div class="page-title">Read & Learn</div>
     </div>
+=======
+    <header class="top-bar">
+      <button class="back-btn" id="backBtn" type="button">‹</button>
+      <div class="top-bar-info">
+        <h1>Read & Learn</h1>
+        <p>Complete each module in order to unlock the next.</p>
+      </div>
+      <!-- Points badge: shows points from game, clickable to see game page -->
+      <a class="points-badge" id="pointsBadge" href="./game.html" title="Your points — earn more in the Game Arena">
+        0 ⚡
+      </a>
+    </header>
+>>>>>>> backup-before-pull
 
     <!-- CATEGORY TABS -->
     <section class="category-tabs">
@@ -159,5 +173,10 @@
 
   <script type="module" src="../student-components/mobile-nav.js"></script>
   <script type="module" src="../student-js/learn.js"></script>
+
+    <script type="module">
+    import { initStreakHeader } from "../student-components/streak-header.js";
+    initStreakHeader();
+  </script>
 </body>
 </html>

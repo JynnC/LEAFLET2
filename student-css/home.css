@@ -25,13 +25,10 @@ body {
 
 body {
   overflow: hidden;
-  display: flex;
-  justify-content: center;
 }
 
 .app-shell {
-  width: 100%;
-  max-width: 430px;
+  width: 100vw;
   min-height: 100dvh;
   background: var(--bg);
   padding: calc(14px + env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom));

@@ -9,6 +9,10 @@
 
   <link rel="stylesheet" href="../student-css/home.css">
   <link rel="stylesheet" href="../student-components/mobile-nav.css">
+<<<<<<< HEAD
+=======
+  <link rel="stylesheet" href="../student-components/streak-header.css">
+>>>>>>> backup-before-pull
 
   <title>LeafLET Home</title>
 </head>
@@ -17,18 +21,25 @@
 
   <main class="app-shell">
 
+<<<<<<< HEAD
     <div class="top-bar">
       <div class="brand">
         <img
           src="../assets/images/LOGO.png"
           alt="LeafLET Logo"
         >
+=======
+    <section class="top-bar">
+      <div class="brand">
+        <img src="../assets/images/LOGO.png" alt="LeafLET Logo">
+>>>>>>> backup-before-pull
         <div>
           <h1>LeafLET</h1>
           <span>LET REVIEWER</span>
         </div>
       </div>
 
+<<<<<<< HEAD
       <button
         class="profile-btn"
         id="profileBtn"
@@ -37,6 +48,12 @@
         <span id="profileInitial">?</span>
       </button>
     </div>
+=======
+      <button class="profile-btn" id="profileBtn" type="button">
+        <span id="profileInitial">?</span>
+      </button>
+    </section>
+>>>>>>> backup-before-pull
 
     <section id="guestHome" class="home-view hidden">
       <div class="hero-card">
@@ -186,6 +203,11 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("../service-worker.js");
     }
+  </script>
+
+  <script type="module">
+    import { initStreakHeader } from "../student-components/streak-header.js";
+    initStreakHeader();
   </script>
 
 </body>

@@ -14,6 +14,11 @@ body {
   margin-left: 74px;
   min-height: 100vh;
   background: #f7f8ee;
+  transition: margin-left 0.3s ease;
+}
+
+body:has(.sidebar.expanded) .main-content {
+  margin-left: 250px;
 }
 
 .profile-page {
