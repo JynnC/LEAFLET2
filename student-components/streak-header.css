@@ -1,0 +1,26 @@
+.top-right {
+  display: flex;
+  flex-direction: row;  /* force horizontal */
+  align-items: center;
+  gap: 6px;
+}
+
+.streak-badge {
+  display: flex;
+  flex-direction: row;  /* force horizontal */
+  align-items: center;
+  gap: 3px;
+}
+
+.streak-badge svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.streak-badge span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #143d02;
+  line-height: 1;
+}

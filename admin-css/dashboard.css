@@ -23,10 +23,15 @@ body {
 }
 
 .main-content {
-  margin-left: 74px;
+  margin-left: 90px;
   min-height: 100vh;
   padding: 0 24px 24px;
   background: var(--bg);
+  transition: margin-left 0.3s ease; /* matches sidebar transition */
+}
+
+body:has(.sidebar.expanded) .main-content {
+  margin-left: 250px;
 }
 
 .hero-panel {
